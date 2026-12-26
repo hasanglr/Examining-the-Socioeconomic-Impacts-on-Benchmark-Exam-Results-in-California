@@ -8,10 +8,16 @@ In 2020–21, 21 Chicago schools reported that **0% of pupils met the SAT colleg
 
 ## Following a school through the files
 
-The assessment workbook lists 166 schools for that year. In the *Adjusted Data* sheet, 22 had a blank percentage. I kept every numeric result, including zero, and counted each school ID once because a school can list several programmes.
+The assessment workbook lists 166 schools. In the *Adjusted Data* sheet, 22 had a blank percentage. I kept every numeric result, including zero, and counted each school ID once because a school can list several programmes.
 
-Among schools that matched, **7%** reported a zero. Among those that didn’t, the figure was **38%**. Restricting the analysis to schools with a location would disproportionately exclude schools at the bottom of the distribution.
+Among schools that matched, **7%** reported a zero. Among those that didn’t, the figure was **38%**. A reader looking only at the mapped schools would miss a disproportionate share of the lowest results.
 
-The original coursework explores neighbourhood characteristics and college readiness. It also filters out census tracts with a mean of zero. The counts above check coverage at school level, before that step.
+## Why location mattered
+
+I originally wanted to know how college readiness varied with the social and economic conditions around a school. I used **sf** in R to place schools in census tracts and joined their average results to American Community Survey data.
+
+I fitted a linear regression, checked whether the errors clustered using **Moran’s I**, and explored two alternatives. A spatial error model accounts for similarities between nearby areas. **Geographically weighted regression** lets the estimated relationships vary across Chicago.
+
+The original regression also excluded tracts with an average of zero. The count above checks which schools we lost before that step. A school’s location also tells us little about where its pupils live.
 
 The repository address retains its original California label. The school records and analysis cover Chicago, Illinois.
